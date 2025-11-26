@@ -1,0 +1,23 @@
+RewriteEngine On
+RewriteBase /
+
+# Redirect .php URLs to non-.php URLs (301 permanent redirect)
+RewriteCond %{THE_REQUEST} ^GET\ /([^.]+)\.php [NC]
+RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+# If a real file or directory exists, serve it normally
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Map clean URLs to PHP files
+RewriteRule ^about/?$ about.php [L]
+RewriteRule ^agent/?$ agent.php [L]
+RewriteRule ^contact/?$ contact.php [L]
+RewriteRule ^distributor/?$ distributor.php [L]
+RewriteRule ^master-distributor/?$ master_distributor.php [L]
+RewriteRule ^privacy/?$ privacy.php [L]
+RewriteRule ^services/?$ services.php [L]
+RewriteRule ^terms/?$ term.php [L]
+
+# Handle root directory
+RewriteRule ^$ index.php [L]
